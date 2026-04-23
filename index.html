@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PyBolt — 交互式 Python 学习平台</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- ========== 顶部导航 ========== -->
+  <header id="topbar">
+    <a href="#" class="logo" onclick="loadLesson(1);return false">
+      <span class="logo-icon">⚡</span> <span class="logo-text">PyBolt</span>
+    </a>
+    <span class="tagline">交互式 Python 学习平台 — 零配置，即学即练</span>
+    <div class="pyodide-status" id="pyodideStatus">
+      <span class="status-dot loading"></span> 正在加载 Python 引擎…
+    </div>
+  </header>
+
+  <div id="app">
+    <!-- ========== 左侧课程目录 ========== -->
+    <nav id="sidebar">
+      <div class="sidebar-header">课程目录</div>
+      <ul id="lessonList"></ul>
+      <div class="sidebar-footer">
+        <button id="resetBtn" onclick="resetProgress()">重置进度</button>
+      </div>
+    </nav>
+
+    <!-- ========== 主内容区 ========== -->
+    <main id="content">
+      <!-- 理论讲解区 -->
+      <section id="theoryPanel">
+        <div id="theoryContent"></div>
+      </section>
+
+      <!-- 练习区 -->
+      <section id="exercisePanel">
+        <div id="taskHeader">
+          <h3 id="taskTitle">练习</h3>
+          <div id="taskNav">
+            <span id="taskIndicator"></span>
+          </div>
+        </div>
+        <div id="taskDescription"></div>
+
+        <!-- 编辑器 -->
+        <div id="editorContainer"></div>
+
+        <!-- 按钮栏 -->
+        <div id="buttonBar">
+          <button id="runBtn" onclick="runCode()" disabled>
+            <span class="btn-icon">▶</span> 运行 / 验证
+          </button>
+          <button id="resetCodeBtn" onclick="resetCode()">↺ 重置代码</button>
+          <button id="showAnswerBtn" class="btn btn-answer" onclick="toggleAnswer()" style="display:none">💡 查看参考答案</button>
+          <button id="nextTaskBtn" onclick="nextTask()" style="display:none">
+            下一题 →
+          </button>
+          <button id="nextLessonBtn" onclick="nextLesson()" style="display:none">
+            下一课 →
+          </button>
+        </div>
+
+        <!-- 输出区 -->
+        <div id="outputPanel">
+          <div id="outputHeader">输出结果</div>
+          <pre id="outputContent"></pre>
+        </div>
+
+        <!-- 反馈区 -->
+        <div id="feedback" class="hidden"></div>
+          <div id="answerBox" class="answer-box" style="display:none">
+            <div class="answer-header">
+              <span>📝 参考答案</span>
+              <button class="btn-copy" onclick="copyAnswer()">📋 复制代码</button>
+            </div>
+            <pre><code id="answerCode"></code></pre>
+          </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Pyodide CDN -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
+  <!-- Monaco Editor CDN -->
+  <script>
+    var require = { paths: { vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.44.0/min/vs' }};
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.44.0/min/vs/loader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.44.0/min/vs/editor/editor.main.nls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.44.0/min/vs/editor/editor.main.js"></script>
+  <!-- App -->
+  <script src="lessons.js"></script>
+  <script src="lessons_advanced.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
